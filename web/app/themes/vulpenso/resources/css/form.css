@@ -103,6 +103,26 @@ body {
       @apply text-white file:text-white;
     }
 
+    .gform_drop_area {
+      @apply border border-dashed border-white/20 bg-white/3 rounded-xl text-white/70 py-6 px-4 flex flex-wrap items-center justify-center gap-3 text-sm;
+    }
+
+    .gform_drop_instructions {
+      @apply text-white/70;
+    }
+
+    .gform_button_select_files {
+      @apply inline-flex items-center rounded-lg border border-white/20 bg-transparent text-white px-4 py-2 text-sm font-medium cursor-pointer transition-colors;
+
+      &:hover {
+        @apply border-primary text-primary;
+      }
+    }
+
+    .gform_fileupload_rules {
+      @apply text-white/50 text-xs;
+    }
+
     .gform_validation_errors {
       @apply bg-red-500/10 border border-red-500/20 text-white shadow-none rounded-xl p-4;
 
@@ -156,6 +176,26 @@ body {
 
     .gfield input[type="file"] {
       @apply text-dark file:text-dark;
+    }
+
+    .gform_drop_area {
+      @apply border border-dashed border-dark/20 bg-dark/3 rounded-xl text-dark/70 py-6 px-4 flex flex-wrap items-center justify-center gap-3 text-sm;
+    }
+
+    .gform_drop_instructions {
+      @apply text-dark/70;
+    }
+
+    .gform_button_select_files {
+      @apply inline-flex items-center rounded-lg border border-dark/20 bg-transparent text-dark px-4 py-2 text-sm font-medium cursor-pointer transition-colors;
+
+      &:hover {
+        @apply border-primary text-primary;
+      }
+    }
+
+    .gform_fileupload_rules {
+      @apply text-dark/50 text-xs;
     }
 
     .gform_validation_errors {
