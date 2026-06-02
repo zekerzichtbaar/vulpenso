@@ -25,6 +25,7 @@ body {
     }
 
     .gfield input.large,
+    .gfield input.datepicker,
     .gfield select.large,
     .gfield textarea {
       @apply border-b font-normal px-0 pt-0 text-lg bg-transparent outline-none transition-colors duration-200;
@@ -68,6 +69,7 @@ body {
   .form-dark .gform_wrapper.gravity-theme {
     .gfield_label,
     .gfield input.large,
+    .gfield input.datepicker,
     .gfield select.large,
     .gfield textarea {
       @apply text-white;
@@ -78,6 +80,7 @@ body {
     }
 
     .gfield input.large,
+    .gfield input.datepicker,
     .gfield select.large,
     .gfield textarea {
       @apply border-white/10 transition-colors duration-200;
@@ -92,8 +95,12 @@ body {
       @apply text-white/50;
     }
 
-    .field_sublabel_above .gfield_description {
+    .gfield_description {
       @apply text-white/70;
+    }
+
+    .gfield input[type="file"] {
+      @apply text-white file:text-white;
     }
 
     .gform_validation_errors {
@@ -117,6 +124,7 @@ body {
   .form-light .gform_wrapper.gravity-theme {
     .gfield_label,
     .gfield input.large,
+    .gfield input.datepicker,
     .gfield select.large,
     .gfield textarea {
       @apply text-dark;
@@ -127,6 +135,7 @@ body {
     }
 
     .gfield input.large,
+    .gfield input.datepicker,
     .gfield select.large,
     .gfield textarea {
       @apply border-dark/10 transition-colors duration-200;
@@ -141,8 +150,12 @@ body {
       @apply text-dark/50;
     }
 
-    .field_sublabel_above .gfield_description {
+    .gfield_description {
       @apply text-dark/70;
+    }
+
+    .gfield input[type="file"] {
+      @apply text-dark file:text-dark;
     }
 
     .gform_validation_errors {
