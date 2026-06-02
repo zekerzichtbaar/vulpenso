@@ -21,9 +21,12 @@ add_filter('excerpt_more', function () {
 \App\Helpers\GravityFormsHelper::init();
 
 /**
- * Populate Gravity Forms select field with available forms
+ * Populate Gravity Forms select field with available forms.
+ *
+ * Keyed on the field NAME so any block reusing a `gravity_form_id`
+ * select (Contact, Onderhoud wizard, …) gets the form list.
  */
-add_filter('acf/load_field/key=field_contact_form_id', function ($field) {
+add_filter('acf/load_field/name=gravity_form_id', function ($field) {
     $field['choices'] = [];
 
     if (class_exists('GFAPI')) {
