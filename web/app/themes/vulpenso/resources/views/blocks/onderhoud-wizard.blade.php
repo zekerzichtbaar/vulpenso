@@ -7,7 +7,7 @@
   <div class="container relative z-10">
     <div class="mx-auto max-w-2xl flex flex-col gap-8 md:gap-10">
       {{-- Wizard voortgang --}}
-      <ol class="flex items-center w-full max-w-md text-white" aria-label="Voortgang">
+      <ol class="flex items-center w-full text-white" aria-label="Voortgang">
         {{-- Stap 1: voltooid --}}
         <li class="flex items-center gap-2 shrink-0">
           <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary text-dark text-sm font-semibold" aria-hidden="true">✓</span>
