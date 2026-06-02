@@ -2,12 +2,12 @@
   :id="$id"
   :pt="$pt"
   :pb="$pb"
-  background_color="bg-light"
+  background_color="bg-dark"
 >
   <div class="container relative z-10">
     <div class="mx-auto max-w-2xl flex flex-col gap-8 md:gap-10">
       {{-- Wizard voortgang --}}
-      <ol class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm md:text-base font-medium" aria-label="Voortgang">
+      <ol class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm md:text-base font-medium text-white" aria-label="Voortgang">
         <li class="flex items-center gap-2 text-primary">
           <span aria-hidden="true">✓</span>
           <span>1. Gegevens</span>
@@ -45,7 +45,7 @@
 
       {{-- Stap 2 formulier --}}
       @if($gravity_form_id)
-        <div class="form-light bg-light rounded-xl lg:rounded-3xl p-6 md:p-8 lg:p-10 border border-black/5">
+        <div class="form-dark border bg-white/3 border-white/7 rounded-xl lg:rounded-3xl p-6 md:p-8 lg:p-10">
           {!! gravity_form($gravity_form_id, false, false, false, null, true, 0, false) !!}
         </div>
       @else
