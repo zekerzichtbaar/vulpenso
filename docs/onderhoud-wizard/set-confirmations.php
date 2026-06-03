@@ -1,11 +1,11 @@
 <?php
 /**
- * Stelt op het bestaande "Onderhoud"-formulier (stap 1) de conditionele
- * bevestigingen in:
- *   - Bij keuze "CV-ketel"  -> redirect naar de voltooi-pagina (met eid/naam/tel).
- *   - Anders                -> gewone bedankt-melding (geen extra stap).
+ * Stelt op het bestaande "Onderhoud"-formulier (stap 1) de bevestiging in op
+ * een redirect naar de voltooi-pagina (stap 2), met eid/naam/tel én het gekozen
+ * type in de querystring. De stap-2 pagina toont op basis van dat type de juiste
+ * merklijst (CV-ketel / Warmtepomp / Airco / Ventilatie).
  *
- * PAS DE CONFIG HIERONDER AAN per omgeving (form-ID's, veld-ID's, pagina-URL),
+ * PAS DE CONFIG HIERONDER AAN per omgeving (form-ID, veld-ID's, pagina-URL),
  * want die kunnen op productie afwijken van lokaal.
  *
  * Gebruik (vanuit de WordPress-root):
@@ -14,48 +14,33 @@
 
 // ---- CONFIG (controleer/aanpassen per omgeving) ----
 $onderhoud_form_id   = 2;                                   // "Onderhoud" (stap 1)
-$wat_onderhouden_id  = 9;                                   // veld "Wat wil je laten onderhouden"
-$cv_ketel_waarde     = 'CV-ketel';                          // keuzewaarde die de redirect triggert
 $naam_veld_id        = 4;                                   // veld "Naam"
 $tel_veld_id         = 6;                                   // veld "Telefoonnummer"
+$wat_onderhouden_id  = 9;                                   // veld "Wat wil je laten onderhouden"
 $voltooi_url         = home_url('/aanvraag-voltooien/');    // doelpagina (stap 2)
-$bedankt_tekst       = 'Bedankt voor je aanvraag! We nemen snel contact met je op voor een afspraak.';
 // ----------------------------------------------------
 
 $f = GFAPI::get_form($onderhoud_form_id);
 if (! $f) { echo "Formulier $onderhoud_form_id niet gevonden\n"; return; }
 
-$confs = $f['confirmations'];
-
-foreach ($confs as $id => $c) {
+$confs = [];
+foreach ($f['confirmations'] as $id => $c) {
     if (! empty($c['isDefault'])) {
-        $confs[$id]['type']        = 'message';
-        $confs[$id]['message']     = $bedankt_tekst;
-        $confs[$id]['url']         = '';
-        $confs[$id]['queryString'] = '';
-        $confs[$id]['pageId']      = 0;
+        $c['type']        = 'redirect';
+        $c['url']         = $voltooi_url;
+        $c['queryString'] = 'eid={entry_id}'
+            . '&naam={Naam:' . $naam_veld_id . '}'
+            . '&tel={Telefoonnummer:' . $tel_veld_id . '}'
+            . '&type={Wat wil je laten onderhouden:' . $wat_onderhouden_id . '}';
+        $c['pageId']  = 0;
+        $c['message'] = '';
+        unset($c['conditionalLogic']);
+        $confs[$id] = $c;
     }
+    // eventuele oude conditionele bevestigingen worden hiermee verwijderd
 }
-
-$confs['cvketel_redirect'] = [
-    'id'          => 'cvketel_redirect',
-    'name'        => 'CV-ketel: extra info',
-    'isDefault'   => false,
-    'type'        => 'redirect',
-    'url'         => $voltooi_url,
-    'queryString' => 'eid={entry_id}&naam={Naam:' . $naam_veld_id . '}&tel={Telefoonnummer:' . $tel_veld_id . '}',
-    'pageId'      => 0,
-    'message'     => '',
-    'conditionalLogic' => [
-        'actionType' => 'show',
-        'logicType'  => 'all',
-        'rules'      => [
-            ['fieldId' => $wat_onderhouden_id, 'operator' => 'is', 'value' => $cv_ketel_waarde],
-        ],
-    ],
-];
 
 $f['confirmations'] = $confs;
 
 $r = GFAPI::update_form($f);
-echo is_wp_error($r) ? ("FOUT: " . $r->get_error_message() . "\n") : "OK confirmations ingesteld\n";
+echo is_wp_error($r) ? ("FOUT: " . $r->get_error_message() . "\n") : "OK confirmation ingesteld (altijd redirect + type)\n";

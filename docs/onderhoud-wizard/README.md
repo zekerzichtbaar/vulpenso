@@ -30,27 +30,35 @@ Noteer het **form-ID** dat geprint wordt (bijv. `id=5`).
 - Voeg het block **Onderhoud wizard** toe.
 - Kies onder tab *Formulier* het zojuist geïmporteerde formulier.
 
-### 3. Conditionele redirect op het "Onderhoud"-formulier (stap 1)
+### 3. Redirect op het "Onderhoud"-formulier (stap 1)
 - Controleer in `docs/onderhoud-wizard/set-confirmations.php` de CONFIG-waarden
-  (form-ID van "Onderhoud", veld-ID's voor Naam/Telefoon/"Wat onderhouden",
-  en de keuzewaarde `CV-ketel`). Deze kunnen per omgeving afwijken — check ze
-  via `wp eval 'print_r(GFAPI::get_form(<id>)["fields"]);'`.
+  (form-ID van "Onderhoud", veld-ID's voor Naam/Telefoon/"Wat onderhouden").
+  Deze kunnen per omgeving afwijken — check ze via
+  `wp eval 'print_r(GFAPI::get_form(<id>)["fields"]);'`.
 - Voer uit:
 ```bash
 wp eval-file docs/onderhoud-wizard/set-confirmations.php
 ```
 
-Resultaat:
-- **CV-ketel** gekozen → redirect naar `/aanvraag-voltooien/?eid=…&naam=…&tel=…`
-- **Airco / Warmtepomp / Ventilatie / Melders** → gewone bedankt-melding.
+Resultaat: **elke** aanvraag → redirect naar
+`/aanvraag-voltooien/?eid=…&naam=…&tel=…&type=<gekozen type>`.
 
-### 4. Opschonen
+### 4. Merken per type
+Stap 2 toont op basis van het meegestuurde `type` (verborgen veld, uit de URL)
+het juiste merk-veld via conditionele logica:
+- **CV-ketel**, **Warmtepomp**, **Airco**, **Ventilatie** hebben elk een eigen
+  merklijst; **Melders** heeft geen merk-veld.
+- Merklijsten zitten in de form-export (`form-aanvraag-voltooien.json`) en zijn
+  in de GF-editor per veld aan te passen.
+
+### 5. Opschonen
 - Verwijder op `/plan-onderhoud/` het onderste Contact-block (en het bijbehorende
   losse "Onderhoud onderkant"-formulier) — alleen de bovenste CTA blijft.
 
 ## Verifiëren
-1. Vul `/plan-onderhoud/` in met **CV-ketel** → je belandt op de voltooi-pagina
-   met `eid`/`naam`/`tel` in de URL; de lead staat als inzending in stap 1.
-2. Vul in met **Airco** → gewone bedankt-melding, geen redirect.
-3. Op de voltooi-pagina: de verborgen velden `eid`/`naam`/`tel` worden uit de URL
-   gevuld; de notificatiemail van stap 2 toont alles bij elkaar.
+1. Vul `/plan-onderhoud/` in (welk type dan ook) → je belandt op de voltooi-pagina
+   met `eid`/`naam`/`tel`/`type` in de URL; de lead staat als inzending in stap 1.
+2. Op de voltooi-pagina verschijnt het merk-veld dat bij het gekozen type past
+   (bv. `?type=Airco` toont airco-merken).
+3. De verborgen velden `eid`/`naam`/`tel`/`type` worden uit de URL gevuld; de
+   notificatiemail van stap 2 toont alles bij elkaar.

@@ -45,11 +45,23 @@
             "cssClass": ""
         },
         {
+            "type": "hidden",
+            "id": 10,
+            "label": "Type (van stap 1)",
+            "allowsPrepopulate": true,
+            "inputName": "type",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
             "type": "html",
             "id": 9,
             "label": "Intro",
             "layoutGridColumnSpan": 12,
-            "content": "<h3 class=\"wizard-intro__title\">Extra informatie</h3><p class=\"wizard-intro\">Het helpt ons enorm voor het voorbereiden van de afspraak als wij meer informatie van jouw CV-ketel hebben. Zo komen onze monteurs niet voor verrassingen te staan.</p>",
+            "content": "<h3 class=\"wizard-intro__title\">Extra informatie</h3><p class=\"wizard-intro\">Het helpt ons enorm voor het voorbereiden van de afspraak als wij meer informatie van je apparaat hebben. Zo komen onze monteurs niet voor verrassingen te staan.</p>",
             "visibility": "visible",
             "formId": 5,
             "pageNumber": 1,
@@ -59,7 +71,7 @@
         {
             "type": "select",
             "id": 4,
-            "label": "Hoe oud is de CV-ketel?",
+            "label": "Hoe oud is het apparaat?",
             "isRequired": false,
             "size": "large",
             "layoutGridColumnSpan": 6,
@@ -189,6 +201,200 @@
             "formId": 5,
             "pageNumber": 1,
             "fields": "",
+            "cssClass": "",
+            "conditionalLogic": {
+                "actionType": "show",
+                "logicType": "all",
+                "rules": [
+                    {
+                        "fieldId": 10,
+                        "operator": "is",
+                        "value": "CV-ketel"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "radio",
+            "id": 11,
+            "label": "Merk van de warmtepomp",
+            "isRequired": false,
+            "layoutGridColumnSpan": 12,
+            "enableOtherChoice": true,
+            "choices": [
+                {
+                    "text": "Daikin",
+                    "value": "Daikin",
+                    "isSelected": false
+                },
+                {
+                    "text": "Mitsubishi Electric",
+                    "value": "Mitsubishi Electric",
+                    "isSelected": false
+                },
+                {
+                    "text": "Panasonic",
+                    "value": "Panasonic",
+                    "isSelected": false
+                },
+                {
+                    "text": "Nibe",
+                    "value": "Nibe",
+                    "isSelected": false
+                },
+                {
+                    "text": "Vaillant",
+                    "value": "Vaillant",
+                    "isSelected": false
+                },
+                {
+                    "text": "Remeha",
+                    "value": "Remeha",
+                    "isSelected": false
+                },
+                {
+                    "text": "LG",
+                    "value": "LG",
+                    "isSelected": false
+                },
+                {
+                    "text": "Weet ik niet",
+                    "value": "Weet ik niet",
+                    "isSelected": false
+                }
+            ],
+            "conditionalLogic": {
+                "actionType": "show",
+                "logicType": "all",
+                "rules": [
+                    {
+                        "fieldId": 10,
+                        "operator": "is",
+                        "value": "Warmtepomp"
+                    }
+                ]
+            },
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "radio",
+            "id": 12,
+            "label": "Merk van de airco",
+            "isRequired": false,
+            "layoutGridColumnSpan": 12,
+            "enableOtherChoice": true,
+            "choices": [
+                {
+                    "text": "Daikin",
+                    "value": "Daikin",
+                    "isSelected": false
+                },
+                {
+                    "text": "Mitsubishi Electric",
+                    "value": "Mitsubishi Electric",
+                    "isSelected": false
+                },
+                {
+                    "text": "LG",
+                    "value": "LG",
+                    "isSelected": false
+                },
+                {
+                    "text": "Samsung",
+                    "value": "Samsung",
+                    "isSelected": false
+                },
+                {
+                    "text": "Panasonic",
+                    "value": "Panasonic",
+                    "isSelected": false
+                },
+                {
+                    "text": "Toshiba",
+                    "value": "Toshiba",
+                    "isSelected": false
+                },
+                {
+                    "text": "Weet ik niet",
+                    "value": "Weet ik niet",
+                    "isSelected": false
+                }
+            ],
+            "conditionalLogic": {
+                "actionType": "show",
+                "logicType": "all",
+                "rules": [
+                    {
+                        "fieldId": 10,
+                        "operator": "is",
+                        "value": "Airco"
+                    }
+                ]
+            },
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "radio",
+            "id": 13,
+            "label": "Merk van het ventilatiesysteem",
+            "isRequired": false,
+            "layoutGridColumnSpan": 12,
+            "enableOtherChoice": true,
+            "choices": [
+                {
+                    "text": "Itho Daalderop",
+                    "value": "Itho Daalderop",
+                    "isSelected": false
+                },
+                {
+                    "text": "Zehnder",
+                    "value": "Zehnder",
+                    "isSelected": false
+                },
+                {
+                    "text": "Brink",
+                    "value": "Brink",
+                    "isSelected": false
+                },
+                {
+                    "text": "Orcon",
+                    "value": "Orcon",
+                    "isSelected": false
+                },
+                {
+                    "text": "Vasco",
+                    "value": "Vasco",
+                    "isSelected": false
+                },
+                {
+                    "text": "Weet ik niet",
+                    "value": "Weet ik niet",
+                    "isSelected": false
+                }
+            ],
+            "conditionalLogic": {
+                "actionType": "show",
+                "logicType": "all",
+                "rules": [
+                    {
+                        "fieldId": 10,
+                        "operator": "is",
+                        "value": "Ventilatie"
+                    }
+                ]
+            },
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
             "cssClass": ""
         },
         {
@@ -196,7 +402,7 @@
             "id": 8,
             "label": "Foto-uitleg",
             "layoutGridColumnSpan": 12,
-            "content": "<div class=\"wizard-phototip\"><p class=\"wizard-phototip__title\">Welke foto’s helpen ons het meest?</p><ul class=\"wizard-phototip__list\"><li>Het <strong>typeplaatje</strong> (sticker met merk, type en serienummer)</li><li>De <strong>voorkant</strong> van de CV-ketel</li><li>De <strong>opstelling/omgeving</strong> (leidingen, afvoer, ruimte)</li></ul></div>",
+            "content": "<div class=\"wizard-phototip\"><p class=\"wizard-phototip__title\">Welke foto’s helpen ons het meest?</p><ul class=\"wizard-phototip__list\"><li>Het <strong>typeplaatje</strong> (sticker met merk, type en serienummer)</li><li>De <strong>voorkant</strong> van het apparaat</li><li>De <strong>opstelling/omgeving</strong> (leidingen, afvoer, ruimte)</li></ul></div>",
             "visibility": "visible",
             "formId": 5,
             "pageNumber": 1,
@@ -206,7 +412,7 @@
         {
             "type": "fileupload",
             "id": 7,
-            "label": "Foto's van de CV-ketel",
+            "label": "Foto's",
             "isRequired": false,
             "size": "large",
             "layoutGridColumnSpan": 12,
@@ -222,7 +428,7 @@
     ],
     "id": 5,
     "markupVersion": 2,
-    "nextFieldId": 10,
+    "nextFieldId": 14,
     "is_active": "1",
     "date_created": "2026-06-02 18:07:03",
     "is_trash": "0",
