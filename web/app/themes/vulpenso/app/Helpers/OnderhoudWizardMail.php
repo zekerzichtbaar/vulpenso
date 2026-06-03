@@ -11,13 +11,13 @@ namespace App\Helpers;
  *   nooit een dubbele mail, en wordt een afgehaakte lead alsnog na DELAY gemaild.
  * - Foto-uploads worden in de notificatie als <img>-thumbnails getoond.
  *
- * Formulieren worden op TITEL herkend, zodat het ook op andere omgevingen werkt
- * waar de form-ID's afwijken.
+ * Formulieren worden STRUCTUREEL herkend (niet op ID of titel), zodat het op
+ * elke omgeving werkt:
+ *   - stap 2 = het formulier met een verborgen veld inputName "eid";
+ *   - stap 1 = het formulier dat in z'n bevestiging "eid={entry_id}" doorgeeft.
  */
 class OnderhoudWizardMail
 {
-    const STEP1_TITLE = 'Onderhoud';
-    const STEP2_TITLE = 'Aanvraag voltooien';
     const DELAY       = 1800;                 // 30 minuten
     const HOOK        = 'vlp_send_delayed_lead';
     const META_DONE   = 'vlp_step2_done';
@@ -36,7 +36,7 @@ class OnderhoudWizardMail
         if (! empty($GLOBALS['vlp_allow_step1_notif'])) {
             return $disabled; // tijdens de geplande verzending wél toestaan
         }
-        if ((int) rgar($form, 'id') === self::formIdByTitle(self::STEP1_TITLE)) {
+        if (self::isStep1Form($form)) {
             return true;
         }
 
@@ -46,21 +46,21 @@ class OnderhoudWizardMail
     /** Plan stap-1 mail in, of annuleer 'm wanneer stap 2 wordt afgerond. */
     public static function afterSubmission($entry, $form): void
     {
-        $form_id = (int) rgar($form, 'id');
-
-        if ($form_id === self::formIdByTitle(self::STEP1_TITLE)) {
-            $entry_id = (int) rgar($entry, 'id');
-            if (! wp_next_scheduled(self::HOOK, [$entry_id])) {
-                wp_schedule_single_event(time() + self::DELAY, self::HOOK, [$entry_id]);
-            }
-            return;
-        }
-
-        if ($form_id === self::formIdByTitle(self::STEP2_TITLE)) {
+        // Stap 2 eerst: koppel terug en annuleer de geplande lead-mail.
+        if (self::isStep2Form($form)) {
             $eid = self::linkedEid($entry, $form);
             if ($eid) {
                 gform_update_meta($eid, self::META_DONE, 1);
                 wp_clear_scheduled_hook(self::HOOK, [$eid]);
+            }
+            return;
+        }
+
+        // Stap 1: plan de lead-mail in (wordt geannuleerd als stap 2 volgt).
+        if (self::isStep1Form($form)) {
+            $entry_id = (int) rgar($entry, 'id');
+            if (! wp_next_scheduled(self::HOOK, [$entry_id])) {
+                wp_schedule_single_event(time() + self::DELAY, self::HOOK, [$entry_id]);
             }
         }
     }
@@ -127,23 +127,30 @@ class OnderhoudWizardMail
         return 0;
     }
 
-    /** Form-ID op basis van titel (gecached). */
-    protected static function formIdByTitle(string $title): int
+    /** Stap 2 = formulier met een verborgen veld inputName "eid". */
+    protected static function isStep2Form($form): bool
     {
-        static $cache = [];
-
-        if (! isset($cache[$title])) {
-            $cache[$title] = 0;
-            if (class_exists('GFAPI')) {
-                foreach (\GFAPI::get_forms() as $form) {
-                    if (($form['title'] ?? '') === $title) {
-                        $cache[$title] = (int) $form['id'];
-                        break;
-                    }
-                }
+        foreach ((array) rgar($form, 'fields') as $fld) {
+            if (($fld->inputName ?? '') === 'eid') {
+                return true;
             }
         }
 
-        return $cache[$title];
+        return false;
+    }
+
+    /** Stap 1 = formulier dat in een bevestiging "eid={entry_id}" doorgeeft. */
+    protected static function isStep1Form($form): bool
+    {
+        if (self::isStep2Form($form)) {
+            return false;
+        }
+        foreach ((array) rgar($form, 'confirmations') as $c) {
+            if (strpos((string) rgar($c, 'queryString'), 'eid={entry_id}') !== false) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
