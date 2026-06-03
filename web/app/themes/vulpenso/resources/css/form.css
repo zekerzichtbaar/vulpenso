@@ -5,7 +5,19 @@ body {
 
   .gform_wrapper.gravity-theme {
     .gform_fields {
-      @apply gap-y-8;
+      @apply grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8;
+    }
+
+    .gfield {
+      @apply md:col-span-2;
+    }
+
+    .gfield--width-half {
+      @apply md:col-span-1;
+    }
+
+    .gfield--type-hidden {
+      @apply hidden;
     }
 
     .gform_validation_errors:focus {
@@ -123,6 +135,46 @@ body {
       @apply text-white/50 text-xs;
     }
 
+    .gfield_radio {
+      @apply flex flex-wrap gap-2;
+    }
+
+    .gfield_radio .gchoice {
+      @apply m-0 p-0;
+    }
+
+    .gfield_radio input[type="radio"] {
+      @apply sr-only;
+    }
+
+    .gfield_radio label {
+      @apply inline-flex items-center px-4 py-2 rounded-full border border-white/20 text-white text-sm cursor-pointer transition-colors;
+
+      &:hover {
+        @apply border-primary;
+      }
+    }
+
+    .gfield_radio input[type="radio"]:checked + label {
+      @apply border-primary bg-primary text-dark;
+    }
+
+    .gfield_radio .gchoice_other_control {
+      @apply inline-flex items-center px-4 py-2 rounded-full border border-dashed border-white/30 bg-transparent text-white text-sm placeholder:text-white/50;
+    }
+
+    .wizard-phototip {
+      @apply rounded-xl border border-white/10 bg-white/3 p-4 text-sm text-white/70;
+    }
+
+    .wizard-phototip__title {
+      @apply font-medium text-white mb-2;
+    }
+
+    .wizard-phototip__list {
+      @apply list-disc pl-5 space-y-1;
+    }
+
     .gform_validation_errors {
       @apply bg-red-500/10 border border-red-500/20 text-white shadow-none rounded-xl p-4;
 
@@ -196,6 +248,46 @@ body {
 
     .gform_fileupload_rules {
       @apply text-dark/50 text-xs;
+    }
+
+    .gfield_radio {
+      @apply flex flex-wrap gap-2;
+    }
+
+    .gfield_radio .gchoice {
+      @apply m-0 p-0;
+    }
+
+    .gfield_radio input[type="radio"] {
+      @apply sr-only;
+    }
+
+    .gfield_radio label {
+      @apply inline-flex items-center px-4 py-2 rounded-full border border-dark/20 text-dark text-sm cursor-pointer transition-colors;
+
+      &:hover {
+        @apply border-primary;
+      }
+    }
+
+    .gfield_radio input[type="radio"]:checked + label {
+      @apply border-primary bg-primary text-white;
+    }
+
+    .gfield_radio .gchoice_other_control {
+      @apply inline-flex items-center px-4 py-2 rounded-full border border-dashed border-dark/30 bg-transparent text-dark text-sm placeholder:text-dark/50;
+    }
+
+    .wizard-phototip {
+      @apply rounded-xl border border-dark/10 bg-dark/3 p-4 text-sm text-dark/70;
+    }
+
+    .wizard-phototip__title {
+      @apply font-medium text-dark mb-2;
+    }
+
+    .wizard-phototip__list {
+      @apply list-disc pl-5 space-y-1;
     }
 
     .gform_validation_errors {
