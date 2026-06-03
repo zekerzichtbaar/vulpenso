@@ -39,3 +39,19 @@ add_filter('acf/load_field/name=gravity_form_id', function ($field) {
 
     return $field;
 });
+
+/**
+ * Maakt van het "Anders"-tekstveld bij een radio met andere-keuze een veld
+ * met echte placeholder i.p.v. de standaard ingevulde keuzewaarde ("Anders").
+ */
+add_filter('gform_field_content', function ($content, $field) {
+    if ($field->type === 'radio' && ! empty($field->enableOtherChoice) && strpos($content, 'gchoice_other_control') !== false) {
+        $content = preg_replace(
+            '/(class=([\'"])gchoice_other_control\2[^>]*?)\svalue=([\'"]).*?\3/',
+            '$1 value="" placeholder="Anders, namelijk…"',
+            $content
+        );
+    }
+
+    return $content;
+}, 10, 2);
