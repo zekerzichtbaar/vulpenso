@@ -437,7 +437,7 @@
                 "toType": "email",
                 "to": "info@vulpenso.nl",
                 "subject": "Aanvullende info bij onderhoudsaanvraag",
-                "message": "<p>Er is een onderhoudsaanvraag binnengekomen.</p><p><strong>Naam:</strong> {Naam:2}<br /><strong>Telefoon:</strong> {Telefoon:3}<br /><strong>Type:</strong> {Type:10}</p>{all_fields:nohidden}"
+                "message": "<p>Er is een onderhoudsaanvraag binnengekomen.</p><p><strong>Aanvraag (stap 1)</strong></p>{aanvraag_stap1}<p><strong>Extra informatie</strong></p>{all_fields:nohidden}"
             }
         ],
         "confirmations": [

@@ -28,6 +28,35 @@ class OnderhoudWizardMail
         add_filter('gform_disable_notification', [self::class, 'maybeDisableStep1'], 10, 4);
         add_action('gform_after_submission', [self::class, 'afterSubmission'], 10, 2);
         add_filter('gform_merge_tag_filter', [self::class, 'photoThumbnails'], 10, 5);
+        add_filter('gform_replace_merge_tags', [self::class, 'replaceStep1Tag'], 10, 7);
+    }
+
+    /**
+     * Vervangt {aanvraag_stap1} in de stap-2 notificatie door de volledige
+     * stap-1 aanvraag (opgehaald via het gekoppelde eid). Zo verschijnt elk
+     * veld dat je aan stap 1 toevoegt automatisch in de mail.
+     */
+    public static function replaceStep1Tag($text, $form, $entry, $url_encode, $esc_html, $nl2br, $format)
+    {
+        if (strpos((string) $text, '{aanvraag_stap1}') === false) {
+            return $text;
+        }
+
+        $rendered = '';
+        $eid = self::linkedEid($entry, $form);
+        if ($eid) {
+            $e1 = \GFAPI::get_entry($eid);
+            if (! is_wp_error($e1)) {
+                $f1 = \GFAPI::get_form(rgar($e1, 'form_id'));
+                if ($f1) {
+                    $rendered = \GFCommon::get_submitted_fields(
+                        $f1, $e1, false, true, $format ?: 'html', false, 'all_fields', 'nohidden'
+                    );
+                }
+            }
+        }
+
+        return str_replace('{aanvraag_stap1}', $rendered, $text);
     }
 
     /** Onderdruk de directe beheerdersmail van stap 1 (wordt later gepland verstuurd). */
