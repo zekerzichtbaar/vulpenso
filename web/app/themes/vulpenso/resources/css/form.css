@@ -135,6 +135,15 @@ body {
       @apply text-white/50 text-xs;
     }
 
+    .ginput_container_fileupload {
+      @apply text-white;
+
+      a,
+      button {
+        @apply text-white;
+      }
+    }
+
     .gfield_radio {
       @apply flex flex-wrap gap-x-6 gap-y-3;
     }
@@ -161,7 +170,9 @@ body {
     }
 
     .gfield_radio input[type="radio"]:checked + label::before {
-      @apply bg-primary border-primary;
+      @apply bg-primary border-primary bg-no-repeat bg-center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191919' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      background-size: 12px;
     }
 
     .gfield_radio .gchoice_other_control {
@@ -259,6 +270,15 @@ body {
       @apply text-dark/50 text-xs;
     }
 
+    .ginput_container_fileupload {
+      @apply text-dark;
+
+      a,
+      button {
+        @apply text-dark;
+      }
+    }
+
     .gfield_radio {
       @apply flex flex-wrap gap-x-6 gap-y-3;
     }
@@ -285,7 +305,9 @@ body {
     }
 
     .gfield_radio input[type="radio"]:checked + label::before {
-      @apply bg-primary border-primary;
+      @apply bg-primary border-primary bg-no-repeat bg-center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191919' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      background-size: 12px;
     }
 
     .gfield_radio .gchoice_other_control {
