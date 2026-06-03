@@ -1,6 +1,6 @@
 <x-section
   :id="$id"
-  :pt="$pt"
+  pt="pt-0"
   :pb="$pb"
   background_color="bg-dark"
 >
