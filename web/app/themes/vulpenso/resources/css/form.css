@@ -136,7 +136,7 @@ body {
     }
 
     .gfield_radio {
-      @apply flex flex-wrap gap-2;
+      @apply flex flex-wrap gap-x-6 gap-y-3;
     }
 
     .gfield_radio .gchoice {
@@ -148,15 +148,20 @@ body {
     }
 
     .gfield_radio label {
-      @apply inline-flex items-center px-4 py-2.5 rounded-lg border border-white/20 text-white text-sm leading-tight whitespace-nowrap cursor-pointer transition-colors;
+      @apply inline-flex items-center gap-2 text-white text-sm leading-tight whitespace-nowrap cursor-pointer;
 
-      &:hover {
+      &::before {
+        content: "";
+        @apply w-4 h-4 rounded-sm border border-white/40 shrink-0 transition-colors;
+      }
+
+      &:hover::before {
         @apply border-primary;
       }
     }
 
-    .gfield_radio input[type="radio"]:checked + label {
-      @apply border-primary bg-primary text-dark;
+    .gfield_radio input[type="radio"]:checked + label::before {
+      @apply bg-primary border-primary;
     }
 
     .gfield_radio .gchoice_other_control {
@@ -255,7 +260,7 @@ body {
     }
 
     .gfield_radio {
-      @apply flex flex-wrap gap-2;
+      @apply flex flex-wrap gap-x-6 gap-y-3;
     }
 
     .gfield_radio .gchoice {
@@ -267,15 +272,20 @@ body {
     }
 
     .gfield_radio label {
-      @apply inline-flex items-center px-4 py-2.5 rounded-lg border border-dark/20 text-dark text-sm leading-tight whitespace-nowrap cursor-pointer transition-colors;
+      @apply inline-flex items-center gap-2 text-dark text-sm leading-tight whitespace-nowrap cursor-pointer;
 
-      &:hover {
+      &::before {
+        content: "";
+        @apply w-4 h-4 rounded-sm border border-dark/40 shrink-0 transition-colors;
+      }
+
+      &:hover::before {
         @apply border-primary;
       }
     }
 
-    .gfield_radio input[type="radio"]:checked + label {
-      @apply border-primary bg-primary text-white;
+    .gfield_radio input[type="radio"]:checked + label::before {
+      @apply bg-primary border-primary;
     }
 
     .gfield_radio .gchoice_other_control {
