@@ -5,15 +5,7 @@ body {
 
   .gform_wrapper.gravity-theme {
     .gform_fields {
-      @apply grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8;
-    }
-
-    .gfield {
-      @apply md:col-span-2;
-    }
-
-    .gfield--width-half {
-      @apply md:col-span-1 md:w-auto;
+      @apply gap-y-8;
     }
 
     .gfield--type-hidden {
