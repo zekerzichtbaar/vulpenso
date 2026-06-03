@@ -13,7 +13,7 @@ body {
     }
 
     .gfield--width-half {
-      @apply md:col-span-1;
+      @apply md:col-span-1 md:w-auto;
     }
 
     .gfield--type-hidden {
