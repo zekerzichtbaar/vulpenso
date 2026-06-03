@@ -157,13 +157,13 @@
             "enableOtherChoice": true,
             "choices": [
                 {
-                    "text": "Nefit",
-                    "value": "Nefit",
+                    "text": "Remeha",
+                    "value": "Remeha",
                     "isSelected": false
                 },
                 {
-                    "text": "Remeha",
-                    "value": "Remeha",
+                    "text": "Nefit",
+                    "value": "Nefit",
                     "isSelected": false
                 },
                 {
@@ -184,11 +184,6 @@
                 {
                     "text": "AWB",
                     "value": "AWB",
-                    "isSelected": false
-                },
-                {
-                    "text": "Bosch",
-                    "value": "Bosch",
                     "isSelected": false
                 },
                 {
@@ -233,11 +228,6 @@
                     "isSelected": false
                 },
                 {
-                    "text": "Panasonic",
-                    "value": "Panasonic",
-                    "isSelected": false
-                },
-                {
                     "text": "Nibe",
                     "value": "Nibe",
                     "isSelected": false
@@ -253,8 +243,8 @@
                     "isSelected": false
                 },
                 {
-                    "text": "LG",
-                    "value": "LG",
+                    "text": "Panasonic",
+                    "value": "Panasonic",
                     "isSelected": false
                 },
                 {
@@ -299,18 +289,23 @@
                     "isSelected": false
                 },
                 {
-                    "text": "LG",
-                    "value": "LG",
-                    "isSelected": false
-                },
-                {
                     "text": "Samsung",
                     "value": "Samsung",
                     "isSelected": false
                 },
                 {
-                    "text": "Panasonic",
-                    "value": "Panasonic",
+                    "text": "LG",
+                    "value": "LG",
+                    "isSelected": false
+                },
+                {
+                    "text": "Haier",
+                    "value": "Haier",
+                    "isSelected": false
+                },
+                {
+                    "text": "Gree",
+                    "value": "Gree",
                     "isSelected": false
                 },
                 {
