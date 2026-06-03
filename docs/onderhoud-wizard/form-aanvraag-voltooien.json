@@ -1,0 +1,250 @@
+{
+    "title": "Aanvraag voltooien",
+    "description": "",
+    "labelPlacement": "top_label",
+    "descriptionPlacement": "below",
+    "button": {
+        "type": "text",
+        "text": "Aanvraag voltooien"
+    },
+    "fields": [
+        {
+            "type": "hidden",
+            "id": 1,
+            "label": "Gekoppelde aanvraag",
+            "allowsPrepopulate": true,
+            "inputName": "eid",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "hidden",
+            "id": 2,
+            "label": "Naam (van stap 1)",
+            "allowsPrepopulate": true,
+            "inputName": "naam",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "hidden",
+            "id": 3,
+            "label": "Telefoon (van stap 1)",
+            "allowsPrepopulate": true,
+            "inputName": "tel",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "html",
+            "id": 9,
+            "label": "Intro",
+            "layoutGridColumnSpan": 12,
+            "content": "<h3 class=\"wizard-intro__title\">Ketelinformatie</h3><p class=\"wizard-intro\">Het helpt ons enorm voor het voorbereiden van de afspraak als wij meer informatie van jouw ketel hebben. Zo komen onze monteurs niet voor verrassingen te staan.</p>",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "select",
+            "id": 4,
+            "label": "Hoe oud is de ketel?",
+            "isRequired": false,
+            "size": "large",
+            "layoutGridColumnSpan": 6,
+            "choices": [
+                {
+                    "text": "Onbekend",
+                    "value": "Onbekend",
+                    "isSelected": true
+                },
+                {
+                    "text": "0–5 jaar",
+                    "value": "0-5 jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "5–10 jaar",
+                    "value": "5-10 jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "10–15 jaar",
+                    "value": "10-15 jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "15+ jaar",
+                    "value": "15+ jaar",
+                    "isSelected": false
+                }
+            ],
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "select",
+            "id": 6,
+            "label": "Laatste onderhoud",
+            "isRequired": false,
+            "size": "large",
+            "layoutGridColumnSpan": 6,
+            "choices": [
+                {
+                    "text": "Onbekend",
+                    "value": "Onbekend",
+                    "isSelected": true
+                },
+                {
+                    "text": "Afgelopen jaar",
+                    "value": "Afgelopen jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "1-3 jaar geleden",
+                    "value": "1-3 jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "3-5 jaar geleden",
+                    "value": "3-5 jaar",
+                    "isSelected": false
+                },
+                {
+                    "text": "Langer dan 5 jaar",
+                    "value": "Langer dan 5 jaar",
+                    "isSelected": false
+                }
+            ],
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "radio",
+            "id": 5,
+            "label": "Merk van de ketel",
+            "isRequired": false,
+            "layoutGridColumnSpan": 12,
+            "enableOtherChoice": true,
+            "choices": [
+                {
+                    "text": "Nefit",
+                    "value": "Nefit",
+                    "isSelected": false
+                },
+                {
+                    "text": "Remeha",
+                    "value": "Remeha",
+                    "isSelected": false
+                },
+                {
+                    "text": "Intergas",
+                    "value": "Intergas",
+                    "isSelected": false
+                },
+                {
+                    "text": "Vaillant",
+                    "value": "Vaillant",
+                    "isSelected": false
+                },
+                {
+                    "text": "ATAG",
+                    "value": "ATAG",
+                    "isSelected": false
+                },
+                {
+                    "text": "AWB",
+                    "value": "AWB",
+                    "isSelected": false
+                },
+                {
+                    "text": "Bosch",
+                    "value": "Bosch",
+                    "isSelected": false
+                },
+                {
+                    "text": "Weet ik niet",
+                    "value": "Weet ik niet",
+                    "isSelected": false
+                }
+            ],
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "html",
+            "id": 8,
+            "label": "Foto-uitleg",
+            "layoutGridColumnSpan": 12,
+            "content": "<div class=\"wizard-phototip\"><p class=\"wizard-phototip__title\">Welke foto’s helpen ons het meest?</p><ul class=\"wizard-phototip__list\"><li>Het <strong>typeplaatje</strong> (sticker met merk, type en serienummer)</li><li>De <strong>voorkant</strong> van de ketel</li><li>De <strong>opstelling/omgeving</strong> (leidingen, afvoer, ruimte)</li></ul></div>",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        },
+        {
+            "type": "fileupload",
+            "id": 7,
+            "label": "Foto's van de ketel",
+            "isRequired": false,
+            "size": "large",
+            "layoutGridColumnSpan": 12,
+            "allowedExtensions": "jpg,jpeg,png,heic",
+            "multipleFiles": true,
+            "maxFiles": "3",
+            "visibility": "visible",
+            "formId": 5,
+            "pageNumber": 1,
+            "fields": "",
+            "cssClass": ""
+        }
+    ],
+    "id": 5,
+    "markupVersion": 2,
+    "nextFieldId": 10,
+    "is_active": "1",
+    "date_created": "2026-06-02 18:07:03",
+    "is_trash": "0",
+    "notifications": {
+        "n1": {
+            "id": "n1",
+            "isActive": true,
+            "name": "Aanvullende info (admin)",
+            "event": "form_submission",
+            "toType": "email",
+            "to": "patrickvansetten@gmail.com",
+            "subject": "Aanvullende info bij onderhoudsaanvraag",
+            "message": "Er is aanvullende info bij een onderhoudsaanvraag ontvangen.\n\n{all_fields}"
+        }
+    },
+    "confirmations": {
+        "5e1": {
+            "id": "5e1",
+            "name": "Default Confirmation",
+            "isDefault": true,
+            "type": "message",
+            "message": "Bedankt! We hebben je aanvraag compleet ontvangen en nemen snel contact met je op."
+        }
+    }
+}
