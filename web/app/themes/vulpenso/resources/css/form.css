@@ -144,6 +144,15 @@ body {
       }
     }
 
+    .ginput_preview_list,
+    .gfield_fileupload_filename,
+    .gfield_fileupload_filesize,
+    .gfield_fileupload_percent,
+    .gform_delete_file,
+    .gform_delete_file .dashicons {
+      @apply text-white;
+    }
+
     .gfield_radio {
       @apply flex flex-wrap gap-x-6 gap-y-3;
     }
@@ -277,6 +286,15 @@ body {
       button {
         @apply text-dark;
       }
+    }
+
+    .ginput_preview_list,
+    .gfield_fileupload_filename,
+    .gfield_fileupload_filesize,
+    .gfield_fileupload_percent,
+    .gform_delete_file,
+    .gform_delete_file .dashicons {
+      @apply text-dark;
     }
 
     .gfield_radio {
