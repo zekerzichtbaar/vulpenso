@@ -184,6 +184,10 @@ body {
       @apply hidden;
     }
 
+    .wizard-intro {
+      @apply text-white/80 text-base leading-relaxed;
+    }
+
     .wizard-phototip {
       @apply rounded-xl border border-white/10 bg-white/3 p-4 text-sm text-white/70;
     }
@@ -326,6 +330,10 @@ body {
 
     .gfield_radio .gchoice_other_control:disabled {
       @apply hidden;
+    }
+
+    .wizard-intro {
+      @apply text-dark/80 text-base leading-relaxed;
     }
 
     .wizard-phototip {
