@@ -12,7 +12,9 @@ $json_path = __DIR__ . '/form-aanvraag-voltooien.json';
 if (! class_exists('GFAPI')) { echo "GFAPI niet beschikbaar\n"; return; }
 if (! file_exists($json_path)) { echo "JSON niet gevonden: $json_path\n"; return; }
 
-$form  = json_decode(file_get_contents($json_path), true);
+$data = json_decode(file_get_contents($json_path), true);
+unset($data['version']);          // GF-export bevat een version-sleutel
+$form  = reset($data);            // eerste (enige) formulier
 $title = $form['title'] ?? 'Aanvraag voltooien';
 
 foreach (GFAPI::get_forms() as $bestaand) {

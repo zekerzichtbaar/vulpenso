@@ -16,10 +16,19 @@ repliceren de configuratie op staging/productie.
 Voer uit vanuit de WordPress-root (waar `wp` werkt).
 
 ### 1. Stap-2 formulier importeren
+
+**Optie A — via de WP-admin (geen SSH nodig):**
+Formulieren → Import/Export → *Formulieren importeren* → upload
+`docs/onderhoud-wizard/form-aanvraag-voltooien.json`. Noteer daarna het **form-ID**.
+
+**Optie B — via wp-cli:**
 ```bash
 wp eval-file docs/onderhoud-wizard/import-form.php
 ```
-Noteer het **form-ID** dat geprint wordt (bijv. `id=5`).
+Noteer het **form-ID** dat geprint wordt.
+
+> Het JSON-bestand is een standaard Gravity Forms-export (incl. `version`),
+> dus bruikbaar voor beide opties.
 
 > Alle velden zijn optioneel. Merk = radio met "Anders"-optie; foto's = één
 > multi-upload (max 3); leeftijd + laatste onderhoud = dropdowns naast elkaar;
@@ -31,17 +40,23 @@ Noteer het **form-ID** dat geprint wordt (bijv. `id=5`).
 - Kies onder tab *Formulier* het zojuist geïmporteerde formulier.
 
 ### 3. Redirect op het "Onderhoud"-formulier (stap 1)
-- Controleer in `docs/onderhoud-wizard/set-confirmations.php` de CONFIG-waarden
-  (form-ID van "Onderhoud", veld-ID's voor Naam/Telefoon/"Wat onderhouden").
-  Deze kunnen per omgeving afwijken — check ze via
-  `wp eval 'print_r(GFAPI::get_form(<id>)["fields"]);'`.
-- Voer uit:
+Doel: **elke** aanvraag → redirect naar
+`/aanvraag-voltooien/?eid=…&naam=…&tel=…&type=<gekozen type>`.
+
+**Optie A — via de WP-admin:** bewerk het "Onderhoud"-formulier →
+Instellingen → Bevestigingen → *Default* → type **Doorsturen (Redirect)**,
+URL `/aanvraag-voltooien/`, en vink *Querystring doorgeven* aan met
+(gebruik de merge-tag-knop voor de exacte veld-ID's):
+```
+eid={entry_id}&naam={Naam}&tel={Telefoonnummer}&type={Wat wil je laten onderhouden}
+```
+
+**Optie B — via wp-cli:** controleer eerst de CONFIG in
+`set-confirmations.php` (form-/veld-ID's kunnen per omgeving afwijken —
+check met `wp eval 'print_r(GFAPI::get_form(<id>)["fields"]);'`), dan:
 ```bash
 wp eval-file docs/onderhoud-wizard/set-confirmations.php
 ```
-
-Resultaat: **elke** aanvraag → redirect naar
-`/aanvraag-voltooien/?eid=…&naam=…&tel=…&type=<gekozen type>`.
 
 ### 4. Merken per type
 Stap 2 toont op basis van het meegestuurde `type` (verborgen veld, uit de URL)
