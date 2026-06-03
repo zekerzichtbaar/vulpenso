@@ -56,8 +56,8 @@
                 @click.stop
                 @class([
                   'prose max-w-full pt-4 prose-a:text-primary prose-a:!underline',
-                  'text-white', $bg === 'bg-dark',
-                  'text-dark' => $bg === 'bg-light' || $bg === 'bg-white',
+                  'text-white prose-strong:text-white prose-headings:text-white', $bg === 'bg-dark',
+                  'text-dark prose-strong:text-dark prose-headings:text-dark' => $bg === 'bg-light' || $bg === 'bg-white',
                 ])
             >
                 {!! $answer !!}
