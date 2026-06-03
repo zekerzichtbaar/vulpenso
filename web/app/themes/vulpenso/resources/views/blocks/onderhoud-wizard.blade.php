@@ -18,7 +18,7 @@
         {{-- Stap 2: actief --}}
         <li class="flex items-center gap-2 shrink-0" aria-current="step">
           <span class="flex items-center justify-center w-7 h-7 rounded-full border-2 border-primary text-primary text-sm font-semibold" aria-hidden="true">2</span>
-          <span class="text-sm md:text-base font-medium">Ketelinfo</span>
+          <span class="text-sm md:text-base font-medium">Extra informatie</span>
         </li>
       </ol>
 
