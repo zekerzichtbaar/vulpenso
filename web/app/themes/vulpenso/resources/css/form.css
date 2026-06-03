@@ -148,7 +148,7 @@ body {
     }
 
     .gfield_radio label {
-      @apply inline-flex items-center px-4 py-2 rounded-full border border-white/20 text-white text-sm cursor-pointer transition-colors;
+      @apply inline-flex items-center px-4 py-2.5 rounded-lg border border-white/20 text-white text-sm leading-tight whitespace-nowrap cursor-pointer transition-colors;
 
       &:hover {
         @apply border-primary;
@@ -160,7 +160,11 @@ body {
     }
 
     .gfield_radio .gchoice_other_control {
-      @apply inline-flex items-center px-4 py-2 rounded-full border border-dashed border-white/30 bg-transparent text-white text-sm placeholder:text-white/50;
+      @apply block w-full max-w-xs mt-2 px-4 py-2.5 rounded-lg border border-dashed border-white/30 bg-transparent text-white text-sm leading-tight placeholder:text-white/50;
+    }
+
+    .gfield_radio .gchoice_other_control:disabled {
+      @apply hidden;
     }
 
     .wizard-phototip {
@@ -263,7 +267,7 @@ body {
     }
 
     .gfield_radio label {
-      @apply inline-flex items-center px-4 py-2 rounded-full border border-dark/20 text-dark text-sm cursor-pointer transition-colors;
+      @apply inline-flex items-center px-4 py-2.5 rounded-lg border border-dark/20 text-dark text-sm leading-tight whitespace-nowrap cursor-pointer transition-colors;
 
       &:hover {
         @apply border-primary;
@@ -275,7 +279,11 @@ body {
     }
 
     .gfield_radio .gchoice_other_control {
-      @apply inline-flex items-center px-4 py-2 rounded-full border border-dashed border-dark/30 bg-transparent text-dark text-sm placeholder:text-dark/50;
+      @apply block w-full max-w-xs mt-2 px-4 py-2.5 rounded-lg border border-dashed border-dark/30 bg-transparent text-dark text-sm leading-tight placeholder:text-dark/50;
+    }
+
+    .gfield_radio .gchoice_other_control:disabled {
+      @apply hidden;
     }
 
     .wizard-phototip {
