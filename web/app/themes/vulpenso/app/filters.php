@@ -21,6 +21,12 @@ add_filter('excerpt_more', function () {
 \App\Helpers\GravityFormsHelper::init();
 
 /**
+ * Mail-flow voor de twee-staps onderhoudsaanvraag (geplande lead-mail +
+ * foto-thumbnails in de notificatie).
+ */
+\App\Helpers\OnderhoudWizardMail::init();
+
+/**
  * Populate Gravity Forms select field with available forms.
  *
  * Keyed on the field NAME so any block reusing a `gravity_form_id`

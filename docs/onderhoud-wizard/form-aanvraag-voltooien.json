@@ -435,7 +435,7 @@
                 "name": "Aanvullende info (admin)",
                 "event": "form_submission",
                 "toType": "email",
-                "to": "patrickvansetten@gmail.com",
+                "to": "{admin_email}",
                 "subject": "Aanvullende info bij onderhoudsaanvraag",
                 "message": "Er is aanvullende info bij een onderhoudsaanvraag ontvangen.\n\n{all_fields}"
             }

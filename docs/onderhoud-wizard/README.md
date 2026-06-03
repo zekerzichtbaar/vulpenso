@@ -9,7 +9,21 @@ repliceren de configuratie op staging/productie.
   `acf-json/group_onderhoud_wizard_block.json`,
   `resources/views/blocks/onderhoud-wizard.blade.php`).
 - Form-styling in `resources/css/form.css` (dark/light, chips, drop-zone, grid).
-- Gegeneraliseerde Gravity Forms-select-filter in `app/filters.php`.
+- Gegeneraliseerde Gravity Forms-select-filter + "Anders"-placeholder in `app/filters.php`.
+- **Mail-flow** (`app/Helpers/OnderhoudWizardMail.php`): geen dubbele mail +
+  foto-thumbnails — zie hieronder.
+
+## Mail-flow (geen dubbele mail)
+Stap 1 ("Onderhoud") en stap 2 ("Aanvraag voltooien") worden op **titel**
+herkend (werkt dus ook met afwijkende form-ID's op productie):
+- Stap 1 stuurt z'n beheerdersmail **niet direct**, maar plant 'm in (30 min).
+- Maakt iemand stap 2 af → de geplande mail wordt **geannuleerd** en stap 2
+  stuurt één complete mail (incl. foto's als thumbnails).
+- Wordt stap 2 **niet** afgemaakt → na 30 min komt alsnog de lead-mail van stap 1.
+- Draait op WordPress' ingebouwde wp-cron (geen server-config nodig).
+
+Beide notificaties staan op `{admin_email}`. Zorg dat dat op productie het juiste
+adres is (Instellingen → Algemeen → Administratie-e-mailadres), bv. info@vulpenso.nl.
 
 ## Te doen op productie (database/config)
 
