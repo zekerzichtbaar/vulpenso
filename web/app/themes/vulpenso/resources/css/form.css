@@ -184,8 +184,12 @@ body {
       @apply hidden;
     }
 
+    .wizard-intro__title {
+      @apply text-white text-xl font-medium mb-2;
+    }
+
     .wizard-intro {
-      @apply text-white/80 text-base leading-relaxed;
+      @apply text-white text-base leading-relaxed;
     }
 
     .wizard-phototip {
@@ -332,8 +336,12 @@ body {
       @apply hidden;
     }
 
+    .wizard-intro__title {
+      @apply text-dark text-xl font-medium mb-2;
+    }
+
     .wizard-intro {
-      @apply text-dark/80 text-base leading-relaxed;
+      @apply text-dark text-base leading-relaxed;
     }
 
     .wizard-phototip {
