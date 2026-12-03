@@ -17,6 +17,9 @@ if (!isTouchDevice) {
   scroll.lenisInstance?.on('scroll', ScrollTrigger.update);
 }
 
+// Beschikbaar maken zodat o.a. modals de scroll kunnen pauzeren/hervatten
+window.__locomotiveScroll = scroll;
+
 // Anchor links
 document.querySelectorAll('a[href^="#"]:not([data-whatsapp-modal-link])').forEach(item => {
   item.addEventListener('click', function (e) {

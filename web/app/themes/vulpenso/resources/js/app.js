@@ -77,6 +77,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     initMomentumHover();
   }
 
+  // EMPLOYEES MODAL
+  if (document.querySelector('[data-employee-modal-group]')) {
+    const { initEmployeesModal } = await import('./employeesModal');
+    initEmployeesModal();
+  }
+
   // PRICES NAV
   if (document.querySelector('[data-prices-nav-link]')) {
     const { initPricesNav } = await import('./pricesNav');

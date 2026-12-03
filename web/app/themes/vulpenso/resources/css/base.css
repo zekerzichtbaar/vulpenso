@@ -1,5 +1,11 @@
 /* Base styles - Container, Lenis, utilities */
 
+/* Reserveer altijd ruimte voor de scrollbar zodat de layout niet verspringt
+   wanneer een modal de scroll vergrendelt */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Alpine.js x-cloak - hide elements until Alpine initializes */
 [x-cloak] {
   display: none !important;

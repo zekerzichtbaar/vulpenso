@@ -199,7 +199,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "70",
+                                "width": "55",
                                 "class": "",
                                 "id": ""
                             },
@@ -221,7 +221,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "30",
+                                "width": "25",
                                 "class": "",
                                 "id": ""
                             },
@@ -229,6 +229,28 @@
                             "maxlength": "",
                             "allow_in_bindings": 0,
                             "placeholder": "bijv. €115,00",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_prices_table_items"
+                        },
+                        {
+                            "key": "field_prices_item_duration",
+                            "label": "Tijdsindicatie",
+                            "name": "duration",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "20",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "bijv. 30-40 min",
                             "prepend": "",
                             "append": "",
                             "parent_repeater": "field_prices_table_items"
@@ -279,5 +301,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1767815851
+    "modified": 1794987724
 }

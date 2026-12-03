@@ -14,7 +14,9 @@ class GravityFormsHelper
         add_filter('gform_submit_button', function ($button, $form) {
             $dom = new \DOMDocument();
             @$dom->loadHTML('<?xml encoding="utf-8" ?>' . $button);
-            $input = $dom->getElementsByTagName('input')->item(0);
+            // GF rendert de submit afhankelijk van versie/instellingen als <input> of <button>
+            $input = $dom->getElementsByTagName('input')->item(0)
+                ?: $dom->getElementsByTagName('button')->item(0);
 
             if (!$input) {
                 return $button;
@@ -24,7 +26,7 @@ class GravityFormsHelper
 
             $extra_attributes = '';
             foreach ($input->attributes as $attr) {
-                if (!in_array($attr->name, ['type', 'class', 'value'])) {
+                if (!in_array($attr->name, ['type', 'class', 'value', 'data-theme', 'data-icon'])) {
                     $extra_attributes .= ' ' . $attr->name . '="' . esc_attr($attr->value) . '"';
                 }
             }

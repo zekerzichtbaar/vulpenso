@@ -46,12 +46,29 @@ body {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     }
 
+    /* Openklappende native dropdown-lijst: op Windows erft de option-lijst
+       de tekstkleur van de select (wit in dark mode) op een wit systeempaneel.
+       Expliciet donkere tekst op wit voorkomt wit-op-wit. */
+    .gfield select.large option {
+      @apply text-dark bg-white;
+    }
+
     .field_sublabel_above .gfield_description {
       @apply mt-0 text-xs;
     }
 
     .gfield_validation_message {
       @apply hidden;
+    }
+
+    /* Vangnet: native GF-submitknop als het gform_submit_button-filter niet aanslaat */
+    .gform_footer .gform_button,
+    .gform_page_footer .gform_button {
+      @apply inline-flex items-center rounded-lg bg-primary text-white px-4 py-3 text-base lg:text-lg font-medium cursor-pointer transition-colors border-0;
+
+      &:hover {
+        @apply bg-primary/90;
+      }
     }
 
     .gfield_error [aria-invalid=true] {

@@ -45,11 +45,12 @@ class Employees extends BaseBlock
 
         return array_map(function ($employee) {
             return [
-                'id'        => $employee->ID,
-                'name'      => get_the_title($employee),
-                'function'  => get_field('function', $employee->ID),
-                'phone'     => get_field('phone', $employee->ID),
-                'thumbnail' => get_post_thumbnail_id($employee),
+                'id'          => $employee->ID,
+                'name'        => get_the_title($employee),
+                'function'    => get_field('function', $employee->ID),
+                'phone'       => get_field('phone', $employee->ID),
+                'description' => get_field('description', $employee->ID),
+                'thumbnail'   => get_post_thumbnail_id($employee),
             ];
         }, $employees);
     }

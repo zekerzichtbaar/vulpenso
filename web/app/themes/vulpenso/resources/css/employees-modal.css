@@ -1,0 +1,48 @@
+/* Employees Modal - Transitions */
+.employees-modal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.employees-modal[data-employee-modal-group-status="active"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Alle kaarten overlappen in dezelfde grid-cel: geen layout shift, wél soepele
+   transitie omdat de kaart nooit op display:none staat */
+.employees-modal__stack {
+  display: grid;
+}
+
+.employees-modal__stack > .employees-modal__card {
+  grid-area: 1 / 1;
+  /* Niet uitrekken naar de hoogste kaart in de stack; op eigen inhoud passen */
+  align-self: center;
+}
+
+.employees-modal__card {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(1.75rem) scale(0.98);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.4s;
+}
+
+.employees-modal__card[data-employee-modal-status="active"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Prevent body scroll while a modal is open */
+body.employees-modal-open {
+  overflow: hidden;
+}

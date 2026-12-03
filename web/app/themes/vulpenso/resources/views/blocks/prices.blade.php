@@ -115,7 +115,7 @@
                     <div class="directional-list__list">
                       @foreach ($table['items'] as $item)
                         <div data-directional-hover-item @class([
-                          'directional-list__item flex justify-between items-center gap-4 py-6 md:py-8 px-4 md:px-6 relative overflow-hidden -mt-px',
+                          'directional-list__item flex justify-between items-center gap-4 py-4 md:py-5 px-4 md:px-6 relative overflow-hidden -mt-px',
                           'text-dark' => $background_color === 'bg-white',
                           'text-white' => $background_color !== 'bg-white',
                         ])>
@@ -126,7 +126,17 @@
                             'bg-white/20' => $background_color !== 'bg-white',
                           ])></div>
                           <div class="flex-1 relative z-[1]">
-                            <p class="text-base leading-none mb-0 directional-list__text">{{ $item['name'] }}</p>
+                            <p class="text-base leading-none mb-0 directional-list__text">{!! $item['name'] !!}</p>
+                            @if(!empty($item['duration']))
+                              <span @class([
+                                'inline-flex items-center gap-1.5 mt-2 px-2 py-0.5 rounded-full border text-xs leading-none',
+                                'border-dark/10 bg-dark/5 text-dark/60' => $background_color === 'bg-white',
+                                'border-white/10 bg-white/5 text-white/60' => $background_color !== 'bg-white',
+                              ])>
+                                <svg class="size-3 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                <span><span class="sr-only">Tijdsindicatie: </span>{{ $item['duration'] }}</span>
+                              </span>
+                            @endif
                           </div>
                           <div class="flex-none min-w-[6rem] text-right relative z-[1]">
                             <p class="text-base leading-none mb-0 whitespace-nowrap directional-list__text">{{ $item['price'] }}</p>
